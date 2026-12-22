@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { marked } = require("marked");
 
 const DOMAIN = "https://dolce-rhea.live";
 
@@ -12,19 +13,36 @@ const template = fs.readFileSync(
     "utf-8"
 );
 
+// ===== Markdown変換 =====
+// 記事タイトルがh1のため、本文の見出しは1段下げる
+// （# → h2、## → h3、### → h4）
+marked.use({
+    renderer: {
+        heading({ tokens, depth }) {
+            const level = Math.min(depth + 1, 6);
+            const text = this.parser.parseInline(tokens);
+            return `<h${level}>${text}</h${level}>\n`;
+        }
+    }
+});
+
 // ===== 記事生成 =====
 
 posts.forEach(post => {
 
     const plainTitle = post.title.replace(/<br>/g, " ");
 
+    const md = fs.readFileSync(post.file, "utf-8");
+    const content = marked.parse(md);
+
     const html = template
-        .replaceAll("{{title}}", post.title)
-        .replaceAll("{{plainTitle}}", plainTitle)
-        .replaceAll("{{summary}}", post.summary)
-        .replaceAll("{{slug}}", post.slug)
-        .replaceAll("{{cover}}", post.cover)
-        .replaceAll("{{date}}", post.date);
+        .replaceAll("{{title}}", () => post.title)
+        .replaceAll("{{plainTitle}}", () => plainTitle)
+        .replaceAll("{{summary}}", () => post.summary)
+        .replaceAll("{{slug}}", () => post.slug)
+        .replaceAll("{{cover}}", () => post.cover)
+        .replaceAll("{{date}}", () => post.date)
+        .replaceAll("{{content}}", () => content);
 
     const dir = `./blog/articles/${post.slug}`;
 

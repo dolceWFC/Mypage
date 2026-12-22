@@ -337,14 +337,16 @@ html.skip-loader > body > *:not(#loader){
   line-height: 1.9;
 }
 
-.article h1,
 .article h2,
 .article h3,
-.article h4{
+.article h4,
+.article h5{
   color: rgba(255,255,255,0.82);
 }
 
-.article h1 {
+/* 本文見出しは生成時に1段下げているため、
+   見た目が変わらないようスタイルも1段ずらす */
+.article h2 {
   font-size: 2rem;
 
   margin-top: 56px;
@@ -353,16 +355,26 @@ html.skip-loader > body > *:not(#loader){
   letter-spacing: 0.08em;
 }
 
-.article h2 {
+.article h3 {
+  font-size: 1.5em;
+
   margin-top: 60px;
   margin-bottom: 18px;
 }
 
-.article h1 + h2 {
-  margin-top: 12px;
+.article h4 {
+  font-size: 1.17em;
+}
+
+.article h5 {
+  font-size: 1em;
 }
 
 .article h2 + h3 {
+  margin-top: 12px;
+}
+
+.article h3 + h4 {
   margin-top: 10px;
 }
 
@@ -493,7 +505,7 @@ html.skip-loader > body > *:not(#loader){
     font-size: 2.2rem;
   }
 
-  .article h1 {
+  .article h2 {
     font-size: 2rem;
   }
 }

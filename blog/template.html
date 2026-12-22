@@ -92,8 +92,6 @@
 
     <link rel="stylesheet" href="/blog/css/blog.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <script>
     const ARTICLE_KEY = "articleLoader_{{slug}}";
 
@@ -131,7 +129,9 @@
             </div>
         </header>
 
-        <article id="article" class="article"></article>
+        <article id="article" class="article">
+{{content}}
+        </article>
 
     </div>
 
@@ -172,14 +172,6 @@
             Date.now() -
                 (Number(localStorage.getItem(ARTICLE_KEY)) || 0)
             > DAY;
-
-        // markdown取得
-        const md = await fetch("./post.md")
-            .then(res => res.text());
-
-        // HTML生成
-        document.getElementById("article").innerHTML =
-            marked.parse(md);
 
         if (!shouldShow) {
 
