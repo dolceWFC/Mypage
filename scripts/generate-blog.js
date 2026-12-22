@@ -64,6 +64,64 @@ posts.forEach(post => {
 });
 
 
+// ===== ブログ一覧OGP（最新記事のカバー） =====
+
+const latest = posts.reduce(
+    (a, p) => p.date >= a.date ? p : a,
+    posts[0]
+);
+
+if (latest && latest.cover) {
+
+    const coverUrl = latest.cover.startsWith("http")
+        ? latest.cover
+        : `${DOMAIN}${latest.cover}`;
+
+    const alt = latest.title
+        .replace(/<br>/g, " ")
+        .replace(/"/g, "&quot;");
+
+    let blogIndex = fs.readFileSync(
+        "./blog/index.html",
+        "utf-8"
+    );
+
+    blogIndex = blogIndex
+        .replace(
+            /(<meta property="og:image" content=")[^"]*(")/,
+            (m, p1, p2) => p1 + coverUrl + p2
+        )
+        .replace(
+            /(<meta name="twitter:image" content=")[^"]*(")/,
+            (m, p1, p2) => p1 + coverUrl + p2
+        )
+        // カバーの寸法は記事ごとに違うため固定値は外す
+        .replace(
+            /\s*<meta property="og:image:(?:width|height)" content="[^"]*">/g,
+            ""
+        );
+
+    if (blogIndex.includes('property="og:image:alt"')) {
+        blogIndex = blogIndex.replace(
+            /(<meta property="og:image:alt" content=")[^"]*(")/,
+            (m, p1, p2) => p1 + alt + p2
+        );
+    } else {
+        blogIndex = blogIndex.replace(
+            /(<meta property="og:image" content="[^"]*">)/,
+            (m, p1) => p1 + `\n  <meta property="og:image:alt" content="${alt}">`
+        );
+    }
+
+    fs.writeFileSync(
+        "./blog/index.html",
+        blogIndex
+    );
+
+    console.log(`Blog OGP: ${latest.slug}`);
+}
+
+
 // ===== Sitemap生成 =====
 
 const today = new Date().toISOString().split("T")[0];
