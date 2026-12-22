@@ -44,7 +44,7 @@ body {
     text-align:center;
 }
 
-.loader-content h1{
+.loader-title{
 
     font-size:1.5rem;
 
@@ -128,6 +128,7 @@ html.skip-loader > body > *:not(#loader){
 }
 
 .blogpage-label {
+  font-weight: 400;
   display: flex;
   flex-direction: column;
   gap: 4px;
