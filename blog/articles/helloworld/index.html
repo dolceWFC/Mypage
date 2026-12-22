@@ -92,8 +92,6 @@
 
     <link rel="stylesheet" href="/blog/css/blog.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <script>
     const ARTICLE_KEY = "articleLoader_helloworld";
 
@@ -131,7 +129,18 @@
             </div>
         </header>
 
-        <article id="article" class="article"></article>
+        <article id="article" class="article">
+<h2>はじめまして</h2>
+<p><img src="/blog/images//hello/hellocover.jpg" alt="hellocover.jpg"></p>
+<p>地球と宇宙に住むすべてのみなさん、こんにちは。わたしはここ、Dolce-Rheaの管理人、Dolceです。</p>
+<p>先に述べた挨拶はかのリカルド・マーセナスの演説に則ったものですが、これはこのサイトがこれから永く私の活動の記録となることを願っての引用です。無論その歴史に倣うのなら、私の人生は酷く泥臭く、波乱に満ちたものとなるということでしょうが。</p>
+<p>ここしばらく<a href="https://tsukubanyan.racing/">つくばにゃんレーシング</a>のブログにおいて色々と記事を書いてまいりましたが、場所に応じたものの書き方というものがあります。</p>
+<p>おそらく身内のガヤガヤをアウトプットする場にしては私の文章は回りくどく、つまらないものを読んでいる気分にさせられるはずです。</p>
+<p>ですから私個人の所有であるこちらのサイトにおいて、このひどく冗長さに塗れた文章を書き溜め、その掃き溜めにしようと思うわけです。</p>
+<p>このブログはクルマ趣味を前面に押し出したページに隠しておりますから、それについての文章を読みたい人以外にアクセスしてくださる方はいらっしゃらないでしょう。</p>
+<p>しかしながら当然に、私はここでは様々な随想を記録としてしたためる所存でございます。</p>
+
+        </article>
 
     </div>
 
@@ -172,14 +181,6 @@
             Date.now() -
                 (Number(localStorage.getItem(ARTICLE_KEY)) || 0)
             > DAY;
-
-        // markdown取得
-        const md = await fetch("./post.md")
-            .then(res => res.text());
-
-        // HTML生成
-        document.getElementById("article").innerHTML =
-            marked.parse(md);
 
         if (!shouldShow) {
 

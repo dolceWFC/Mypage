@@ -92,8 +92,6 @@
 
     <link rel="stylesheet" href="/blog/css/blog.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <script>
     const ARTICLE_KEY = "articleLoader_thema-electronics-repair-001";
 
@@ -131,7 +129,54 @@
             </div>
         </header>
 
-        <article id="article" class="article"></article>
+        <article id="article" class="article">
+<h2>はじめに</h2>
+<p>Dolceのテーマは基本的に純正ですが、今後の維持を目的としたモディファイが随所に散見され、その一つがオーナーでないと違いが判らないエンジンルームです。</p>
+<p>過去に二度エンジンを載せ替えているためインテークの一部がワンオフになっているほか、各ホース類はすべて汎用品を切って作られています(ゴムの状態が良い純正品は手に入らないのだと思います)。同時にエンジンルーム内のハーネスも(おそらくすべて)引き直されており、本来車体下側を通る配線がエンジン上部を通るように変更されているため、配線修理や今後の載せ替え作業が平易な仕様になっています。</p>
+<p>一方、エンジンヘッド近くを這わせたハーネスは危険も孕んでおり、EGRバルブに大きなハーネスが接触して被覆が焦げてしまっている箇所を発見してしまいました。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/001.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>指さした先で配線が焦げています。左にある円筒状の部品がEGRバルブ。排ガスの循環装置ですので、エンジンルーム内でもかなり高温になる場所です。</p>
+</blockquote>
+<p>今回はハーネスルートを一部変更し、焦げが進行して内部の配線を焼いてしまわないようにしてみます。</p>
+<h2>ルートの変更</h2>
+<p>問題になっているEGRバルブはエンジンルーム向かって左側、インマニに接続されるかたちでついています。</p>
+<p>現状のハーネスはEGRバルブに繋がる配管の上を通ってからサージタンクとタペットカバーの間に潜りこんでいて、上下方向の取り回しにやや難があります。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/002.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>作業前のハーネス。赤矢印で示した配管の上をハーネスが通っています。</p>
+</blockquote>
+<p>エキマニの脇からEGRバルブに繋がる配管が生えているので、まずはそちらを取り外します。22とかの割と大きめのナットを取り外して配管をフリーにします。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/003.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>赤矢印で示したボルトに引っかかっているオイルレベルゲージのステーを取り外したりしたら配管が取れます。詳しい写真がなくて覚えていません。</p>
+</blockquote>
+<p>このままバルブ側も外そうと思ったのですが、工具がうまく入らなかったので力が入らず取り外すことができませんでした。</p>
+<p>そのため、ハーネス側をフリーにして丸ごと移動させる方向で作業します。</p>
+<p>まずはハーネスが繋がっているカプラーを片っ端から取り外します。今回のハーネスですが、O2センサーや水温センサー、エアフロ、ISCVなどに繋がっており本当にエンジン制御の生命線と言える配線になっていました。本来はボディアースになっているであろうアース類もまとめてエンジンアースに変更されています。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/004.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>色々外した状態。配線被覆の作り自体は非常に丁寧で、載せ替えた某ショップの腕の良さがうかがえます。</p>
+</blockquote>
+<p>一通りコネクタを外したら慎重に配線を向かって左側から抜いていきます。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/cover.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>全体像。左から配線を引き抜いている途中です。</p>
+</blockquote>
+<p>配線を引き抜いたらすべてまとめてEGRバルブ配管の下を通して戻します。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/005.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>赤矢印の配線を、青矢印の配管の下に通します。</p>
+</blockquote>
+<p>最後に、配線がEGRバルブに接触してしまわないよう、エンジンヘッドから飛び出ている余ったねじ穴にボルトを通して、配線を押さえるようにして完成です。</p>
+<p><img src="/blog/images/thema-electronics-repair-001/006.jpeg" alt="image.jpg"></p>
+<blockquote>
+<p>画面中央が差し込んだボルトです。ねじ穴が貫通しているのでそのまま下まで通し、配線を押さえています。</p>
+</blockquote>
+<h2>おわりに</h2>
+<p>以上、今回はエンジンルームの軽い整備でした。定期的に走行後に配線が乱れていないかチェックしていますが、現状大丈夫そうです。発見できれば大事に至る前になんとかできる不具合はかなり多いと思いますので、日ごろからアンテナを張って乗りたいものですね。</p>
+
+        </article>
 
     </div>
 
@@ -172,14 +217,6 @@
             Date.now() -
                 (Number(localStorage.getItem(ARTICLE_KEY)) || 0)
             > DAY;
-
-        // markdown取得
-        const md = await fetch("./post.md")
-            .then(res => res.text());
-
-        // HTML生成
-        document.getElementById("article").innerHTML =
-            marked.parse(md);
 
         if (!shouldShow) {
 
